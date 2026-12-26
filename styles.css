@@ -1,0 +1,389 @@
+/* ---------- Colors: light mode ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f3efec;
+  --card: rgba(255, 255, 255, .86);
+  --card-solid: #ffffff;
+  --line: rgba(27, 36, 56, .14);
+  --text: #171f30;
+  --muted: #4a5367;
+  --field: #ffffff;
+  --button: #e9e6e8;
+  --accent: #a4430f;
+  --accent-text: #ffffff;
+  --done: #1f6b4a;
+  --done-bg: #e2f1e9;
+
+  --sky-1: #5d6f9c;  --sky-2: #c99aa8;  --sky-3: #f7bd8a;
+  --ridge-far: #8d7f9f;
+  --rock-1: #5a5878; --rock-2: #3b4563;
+  --snow: #fff3ea;   --snow-shade: #f0bfa8;
+  --ridge-mid: #34425a;
+  --forest: #172a31;
+  --stars: 0;
+  --dim: 1.08;
+  --mist: #cbb7c8; --low-1: #dcd5e1; --low-2: #c6cade; --cloud: rgba(255, 244, 240, .75);
+  --glass: rgba(255, 255, 255, .6); --glass-strong: rgba(255, 255, 255, .62);
+  --glass-edge: rgba(255, 255, 255, .8); --glass-shine: rgba(255, 255, 255, .55);
+  --glass-shadow: rgba(38, 40, 80, .16);
+}
+
+/* ---------- Colors: dark mode ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1421;
+    --card: rgba(30, 40, 60, .88);
+    --card-solid: #1e283c;
+    --line: rgba(255, 255, 255, .14);
+    --text: #f4f2f0;
+    --muted: #b7bfd0;
+    --field: #0f1726;
+    --button: #2d3951;
+    --accent: #ffad66;
+    --accent-text: #201004;
+    --done: #84dcb2;
+    --done-bg: #173a30;
+
+    --sky-1: #070b18;  --sky-2: #1d2747;  --sky-3: #6a4b68;
+    --ridge-far: #2c3152;
+    --rock-1: #3a4266; --rock-2: #1c2440;
+    --snow: #c8d0ec;   --snow-shade: #8e93bd;
+    --ridge-mid: #17203a;
+    --forest: #0e1421;
+    --stars: 1;
+    --dim: .6;
+    --mist: #2b2d4e; --low-1: #151c32; --low-2: #0a0f1d; --cloud: rgba(150, 140, 190, .26);
+    --glass: rgba(255, 255, 255, .09); --glass-strong: rgba(255, 255, 255, .15);
+    --glass-edge: rgba(255, 255, 255, .2); --glass-shine: rgba(255, 255, 255, .14);
+    --glass-shadow: rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1421;
+  --card: rgba(30, 40, 60, .88);
+  --card-solid: #1e283c;
+  --line: rgba(255, 255, 255, .14);
+  --text: #f4f2f0;
+  --muted: #b7bfd0;
+  --field: #0f1726;
+  --button: #2d3951;
+  --accent: #ffad66;
+  --accent-text: #201004;
+  --done: #84dcb2;
+  --done-bg: #173a30;
+
+  --sky-1: #070b18;  --sky-2: #1d2747;  --sky-3: #6a4b68;
+  --ridge-far: #2c3152;
+  --rock-1: #3a4266; --rock-2: #1c2440;
+  --snow: #c8d0ec;   --snow-shade: #8e93bd;
+  --ridge-mid: #17203a;
+  --forest: #0e1421;
+  --stars: 1;
+    --dim: .6;
+    --mist: #2b2d4e; --low-1: #151c32; --low-2: #0a0f1d; --cloud: rgba(150, 140, 190, .26);
+    --glass: rgba(255, 255, 255, .09); --glass-strong: rgba(255, 255, 255, .15);
+    --glass-edge: rgba(255, 255, 255, .2); --glass-shine: rgba(255, 255, 255, .14);
+    --glass-shadow: rgba(0, 0, 0, .35);
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button);
+  cursor: pointer;
+  touch-action: manipulation; /* stops double-tap zoom on + and - */
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:active { filter: brightness(.92); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* keeps the iPhone's white clock and battery readable while scrolling */
+body::before {
+  content: "";
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  height: env(safe-area-inset-top);
+  background: rgba(16, 22, 40, .6);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* ---------- Mountain header ---------- */
+.hero { position: relative; height: calc(270px + env(safe-area-inset-top)); }
+.backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; }
+.art { width: 100%; height: 100%; display: block; }
+.low-ridge { fill: var(--ridge-far); opacity: .24; }
+.stars { opacity: var(--stars); }
+.topbar {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  max-width: 560px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) 18px 0;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+}
+.topbar h1 { font: 500 44px/1.05 "New York", ui-serif, Georgia, serif; }
+.eyebrow { font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.theme-btn {
+  min-height: 44px; padding: 0 14px;
+  font-size: 14px; font-weight: 600; color: #fff;
+  background: rgba(12, 18, 34, .45);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* ---------- Layout ---------- */
+main {
+  position: relative; z-index: 1;
+  max-width: 560px; margin: -38px auto 0;
+  padding: 0 14px calc(env(safe-area-inset-bottom) + 108px);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 10px 28px rgba(10, 16, 34, .12);
+  padding: 16px;
+}
+.muted { color: var(--muted); font-size: 15px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+h2 { font-size: 19px; }
+
+.notice {
+  background: var(--card-solid); border: 1px dashed var(--accent);
+  border-radius: 14px; padding: 12px 14px; font-size: 14px;
+}
+
+/* ---------- Weekly progress ---------- */
+.meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.meter { text-align: center; }
+.ring { position: relative; width: 78px; height: 78px; margin: 0 auto 4px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 7; }
+.ring .track { stroke: var(--line); }
+.ring .fill { stroke: var(--accent); stroke-linecap: round; }
+.ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; }
+.ring strong small { font-size: 14px; color: var(--muted); font-weight: 600; }
+.ring-wrap-label { font-size: 15px; font-weight: 600; }
+
+/* ---------- Cardio and rest ---------- */
+.actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+.action {
+  min-height: 68px; font-weight: 700;
+  background: var(--card-solid); border: 2px solid var(--line);
+}
+.action[aria-pressed="true"] { background: var(--done-bg); border-color: var(--done); color: var(--done); }
+.action small { display: block; font-size: 13px; font-weight: 500; }
+
+/* ---------- Day picker ---------- */
+.section-title { font: 500 28px/1.2 "New York", ui-serif, Georgia, serif; margin: 8px 4px 10px; }
+.day-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+.day-btn {
+  position: relative; min-height: 60px; padding: 4px 0;
+  background: var(--card-solid); border: 2px solid var(--line);
+  font-weight: 700; line-height: 1.2;
+}
+.day-btn small { display: block; min-height: 15px; font-size: 12px; font-weight: 500; }
+.day-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.day-btn.suggested::after {
+  content: "NEXT";
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  padding: 1px 6px; border-radius: 8px;
+  background: var(--text); color: var(--bg);
+  font-size: 10px; font-weight: 800; letter-spacing: .06em;
+}
+.day-hint { margin: 10px 4px; color: var(--muted); font-size: 15px; }
+
+/* ---------- Exercises ---------- */
+.exercises { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ex-head { display: flex; gap: 12px; align-items: flex-start; }
+.ex-head > div { flex: 1; min-width: 0; }
+.ex-head h3 { font-size: 19px; line-height: 1.25; }
+.sets { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.last { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.last b { color: var(--text); }
+.check {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--field);
+  font-size: 24px; font-weight: 800; color: transparent; padding: 0;
+}
+.check[aria-pressed="true"] { background: var(--done); border-color: var(--done); color: var(--card-solid); }
+.stepper { display: grid; grid-template-columns: 60px 1fr 60px; gap: 8px; margin-top: 12px; }
+.stepper button { min-height: 56px; font-size: 28px; font-weight: 600; padding: 0; }
+.field {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--field); border: 2px solid var(--line); border-radius: 14px; padding: 0 12px;
+}
+.field:focus-within { border-color: var(--accent); }
+.field input {
+  width: 100%; min-width: 0; border: 0; background: transparent; outline: 0;
+  text-align: center; font-size: 28px; font-weight: 700; padding: 8px 0;
+}
+.field input::placeholder { color: var(--muted); opacity: .55; }
+.field span { color: var(--muted); font-weight: 600; }
+.same { width: 100%; margin-top: 8px; font-weight: 600; font-size: 16px; }
+
+/* ---------- Save ---------- */
+.primary { width: 100%; min-height: 58px; background: var(--accent); color: var(--accent-text); font-size: 18px; font-weight: 700; }
+.secondary { width: 100%; margin-top: 8px; font-weight: 600; }
+.status { text-align: center; margin-top: 10px; color: var(--muted); font-size: 15px; }
+.link { display: block; margin: 6px auto 0; background: none; text-decoration: underline; color: var(--muted); font-size: 15px; }
+
+/* ---------- "Are you sure?" sheet ---------- */
+dialog {
+  width: min(100% - 24px, 440px);
+  border: 1px solid var(--line); border-radius: 24px;
+  background: var(--card-solid); color: var(--text);
+  padding: 22px 18px;
+  margin: auto auto calc(env(safe-area-inset-bottom) + 12px);
+}
+dialog::backdrop { background: rgba(5, 8, 18, .6); }
+dialog p { margin: 8px 0 18px; }
+
+/* ---------- Frosted glass ---------- */
+.card, .action, .day-btn, .theme-btn, .notice, dialog {
+  background: linear-gradient(145deg, var(--glass-shine), transparent 55%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 12px 32px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(160%) brightness(var(--dim));
+  backdrop-filter: blur(22px) saturate(160%) brightness(var(--dim));
+}
+.card { border-radius: 28px; padding: 18px; }
+.action { border-radius: 24px; }
+.day-btn { border-radius: 20px; box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 16px var(--glass-shadow); }
+.notice { border-radius: 20px; }
+.theme-btn { border-radius: 22px; background: rgba(20, 24, 52, .28); border-color: rgba(255, 255, 255, .35); }
+dialog { background: var(--card); }
+
+/* controls that sit inside a card */
+.stepper button, .same, .check, .field, .secondary, .notice button {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+.stepper button, .same, .field { border-radius: 18px; }
+.check[aria-pressed="true"] { background: var(--done); border-color: var(--done); }
+.ring .track { stroke: var(--glass-strong); }
+
+/* selected and main buttons stay solid so they're easy to spot in a gym */
+.day-btn[aria-pressed="true"], .primary {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .22), transparent 60%), var(--accent);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 24px var(--glass-shadow);
+}
+.primary { border-radius: 22px; }
+.action[aria-pressed="true"] {
+  background: linear-gradient(145deg, var(--glass-shine), transparent 55%), var(--done-bg);
+  border: 2px solid var(--done);
+}
+
+/* text that sits straight on the artwork */
+.section-title, .link { text-shadow: 0 0 6px var(--bg), 0 0 14px var(--bg); }
+.day-hint, .status:not(:empty) {
+  width: fit-content; max-width: 100%;
+  padding: 6px 14px; border-radius: 16px;
+  color: var(--text);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) brightness(var(--dim));
+  backdrop-filter: blur(16px) brightness(var(--dim));
+}
+.status:not(:empty) { margin-left: auto; margin-right: auto; }
+
+/* ---------- Pages and bottom tabs ---------- */
+.page, #detail { display: flex; flex-direction: column; gap: 14px; }
+#detail { scroll-margin: calc(env(safe-area-inset-top) + 8px) 0 100px; }
+#detail .section-title, #detail .exercises { margin-bottom: 0; }
+#detail .secondary { margin-top: -8px; }
+.tabs {
+  position: fixed; z-index: 4; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  width: min(100% - 28px, 532px);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px;
+  border-radius: 30px; border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  box-shadow: 0 12px 32px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(160%) brightness(var(--dim));
+  backdrop-filter: blur(24px) saturate(160%) brightness(var(--dim));
+}
+.tabs button { background: none; font-weight: 700; border-radius: 24px; }
+.tabs button[aria-current="page"] { background: var(--accent); color: var(--accent-text); }
+
+/* ---------- Calendar ---------- */
+.card.month { padding: 14px 8px; }
+.month-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.month-head button { width: 48px; font-size: 28px; line-height: 1; border-radius: 50%; }
+.weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.weekdays { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.date {
+  min-height: 56px; padding: 4px 0; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--glass); font-size: 15px; font-weight: 600;
+}
+.date.is-today { box-shadow: inset 0 0 0 2px var(--text); }
+.date[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); background: var(--glass-strong); }
+.date:disabled { opacity: .35; }
+.icons { display: flex; gap: 2px; height: 17px; }
+.icon { width: 17px; height: 17px; flex: none; vertical-align: -3px; }
+.icon-lift { color: var(--accent); }
+.icon-cardio { color: var(--done); }
+.icon-rest { color: var(--text); }
+.legend { display: flex; justify-content: center; gap: 16px; margin: 10px 0; font-size: 14px; }
+.month-head button, .wide, .pair button {
+  background: var(--glass-strong); border: 1px solid var(--glass-edge);
+  font-weight: 600;
+}
+.wide { width: 100%; margin-top: 8px; }
+.month .wide { margin-top: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.summary { list-style: none; margin: 8px 0 0; padding: 0; }
+.summary li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.summary small { display: block; color: var(--muted); font-size: 14px; }
+.summary b { white-space: nowrap; font-size: 19px; }
+.summary i { color: var(--done); font-style: normal; }
+
+/* shorter header so the whole month fits on screen */
+body[data-page="progress"] .hero,
+body[data-page="calendar"] .hero { height: calc(116px + env(safe-area-inset-top)); }
+body[data-page="progress"] main,
+body[data-page="calendar"] main { margin-top: 0; }
+
+/* ---------- Progress ---------- */
+#progress { display: flex; flex-direction: column; gap: 12px; }
+#progress .section-title { margin: 4px 4px 0; }
+.back { margin: 0; background: var(--glass); }
+.day-row { display: flex; align-items: center; justify-content: space-between; text-align: left; width: 100%; }
+.day-row b { display: block; font-size: 21px; }
+.day-row small { color: var(--muted); font-size: 14px; }
+.day-row i {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--glass-strong); border: 1px solid var(--glass-edge); font-style: normal; font-size: 26px;
+}
+.pb { margin-top: 2px; }
+.pb b { font-size: 26px; }
+.chart { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .best-label { fill: var(--text); font-weight: 700; font-size: 12px; }
+.chart .gridline { stroke: var(--line); stroke-width: 1; }
+.chart polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--accent); stroke: var(--card-solid); stroke-width: 2; }
+.chart .best { fill: var(--card-solid); stroke: var(--accent); stroke-width: 3.5; }
+.chart .hit { fill: transparent; cursor: pointer; }
+.readout { text-align: center; min-height: 22px; }
+details summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 600; font-size: 15px; }
+#backup-card > p { margin-top: 6px; }

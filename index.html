@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Summit Log">
+  <meta name="format-detection" content="telephone=no">
+  <title>Summit Log</title>
+  <meta name="theme-color" content="#5d6f9c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Calendar icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-lift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M6 6v12M18 6v12M2.5 9.5v5M21.5 9.5v5M6 12h12"/>
+    </symbol>
+    <symbol id="i-cardio" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21C5 16 2 12.500 2 8.500 2 5.500 4.300 3.500 7 3.500c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.700 0 5 2 5 5 0 4-3 7.500-10 12.500Z"/>
+    </symbol>
+    <symbol id="i-rest" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Original artwork: Mount Rainier at sunrise (night in dark mode) -->
+  <div class="backdrop">
+    <svg class="art" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300">
+          <stop offset="0" style="stop-color:var(--sky-1)"/>
+          <stop offset=".6" style="stop-color:var(--sky-2)"/>
+          <stop offset="1" style="stop-color:var(--sky-3)"/>
+        </linearGradient>
+        <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--rock-1)"/>
+          <stop offset="1" style="stop-color:var(--rock-2)"/>
+        </linearGradient>
+        <linearGradient id="valley" gradientUnits="userSpaceOnUse" x1="0" y1="272" x2="0" y2="844">
+          <stop offset="0" style="stop-color:var(--forest)"/>
+          <stop offset=".2" style="stop-color:var(--mist)"/>
+          <stop offset=".55" style="stop-color:var(--low-1)"/>
+          <stop offset="1" style="stop-color:var(--low-2)"/>
+        </linearGradient>
+        <radialGradient id="cloud">
+          <stop offset="0" style="stop-color:var(--cloud)"/>
+          <stop offset="1" style="stop-color:var(--cloud);stop-opacity:0"/>
+        </radialGradient>
+      </defs>
+      <rect width="390" height="844" fill="url(#sky)"/>
+      <g class="stars" fill="#fff">
+        <circle cx="34" cy="60" r="1.1"/><circle cx="78" cy="34" r=".8"/><circle cx="121" cy="72" r="1"/>
+        <circle cx="262" cy="42" r="1.2"/><circle cx="307" cy="88" r=".8"/><circle cx="356" cy="58" r="1"/>
+        <circle cx="222" cy="66" r=".7"/><circle cx="20" cy="118" r=".8"/><circle cx="370" cy="124" r=".9"/>
+      </g>
+      <!-- far ridge -->
+      <path style="fill:var(--ridge-far)" d="M0 214 L40 196 L70 206 L104 186 L150 214 L260 206 L318 188 L352 200 L390 182 V300 H0Z"/>
+      <!-- the mountain: broad summit dome, Liberty Cap on the left, Little Tahoma on the right -->
+      <path fill="url(#rock)" d="M18 262 L66 224 L92 200 L122 164 L142 142 L156 119 L168 112 L178 116 L190 102 L204 98 L216 104 L226 103 L240 121 L256 140 L270 158 L282 163 L294 152 L301 168 L322 196 L350 224 L386 260 V300 H18Z"/>
+      <!-- snow and glaciers -->
+      <path style="fill:var(--snow)" d="M92 200 L122 164 L142 142 L156 119 L168 112 L178 116 L190 102 L204 98 L216 104 L226 103 L240 121 L256 140 L270 158 L258 167 L246 157 L250 190 L232 166 L224 172 L232 214 L209 178 L202 184 L196 226 L184 176 L171 188 L156 218 L159 174 L142 180 L120 204 L130 173Z"/>
+      <path style="fill:var(--snow-shade)" d="M204 98 L216 104 L226 103 L240 121 L256 140 L270 158 L258 167 L246 157 L250 190 L232 166 L224 172 L232 214 L209 178 L214 140Z"/>
+      <path style="fill:var(--snow)" d="M282 163 L294 152 L297 161 L290 167Z"/>
+      <!-- foothills -->
+      <path style="fill:var(--ridge-mid)" d="M0 232 C40 214 66 244 108 236 C150 227 170 256 214 250 C262 243 292 218 330 232 C356 241 372 234 390 228 V300 H0Z"/>
+      <!-- fir trees -->
+      <path style="fill:var(--forest)" d="M0 246 L9 224 L18 246 L24 232 L33 250 L43 218 L54 252 L61 240 L69 256 L80 236 L89 258 L104 260 L112 246 L121 262 C160 270 230 272 268 262 L277 244 L286 260 L297 228 L308 256 L315 242 L322 252 L333 216 L345 250 L352 236 L361 252 L371 226 L381 248 L390 232 V300 H0Z"/>
+      <!-- misty valley and lower ridges -->
+      <path fill="url(#valley)" d="M0 284 C50 272 92 298 150 289 C214 278 262 299 320 284 C352 276 374 282 390 278 V844 H0Z"/>
+      <ellipse cx="90" cy="318" rx="190" ry="34" fill="url(#cloud)"/>
+      <ellipse cx="330" cy="356" rx="180" ry="40" fill="url(#cloud)"/>
+      <path class="low-ridge" d="M0 470 L52 432 L92 456 L148 500 L214 520 L280 488 L336 440 L390 462 V844 H0Z"/>
+      <ellipse cx="190" cy="540" rx="250" ry="56" fill="url(#cloud)"/>
+      <path class="low-ridge" d="M0 660 L44 640 L118 696 L196 744 L270 708 L330 650 L390 628 V844 H0Z"/>
+      <ellipse cx="130" cy="730" rx="220" ry="50" fill="url(#cloud)"/>
+    </svg>
+  </div>
+
+  <header class="hero">
+
+    <div class="topbar">
+      <div>
+        <p class="eyebrow" id="today-date"></p>
+        <h1 id="page-title">Today</h1>
+      </div>
+      <button type="button" class="theme-btn" id="theme-btn"></button>
+    </div>
+  </header>
+
+  <main>
+    <p class="notice" id="sample-note" hidden>
+      These are placeholder exercises. The real plan is coming.
+    </p>
+    <p class="notice" id="save-warning" role="alert" hidden>
+      Your phone isn't letting the app save. Check that Private Browsing is off.
+    </p>
+
+    <div class="page" id="page-today">
+    <section class="card week" aria-labelledby="week-title">
+      <div class="card-head">
+        <h2 id="week-title">This week</h2>
+        <span class="muted" id="week-range"></span>
+      </div>
+      <div class="meters" id="meters"></div>
+    </section>
+
+    <section aria-labelledby="plan-title">
+      <h2 class="section-title" id="plan-title">Your Plan</h2>
+      <div class="day-picker" id="day-picker" role="group" aria-label="Choose a day in your plan"></div>
+      <p class="day-hint" id="day-hint"></p>
+      <div class="actions">
+        <button type="button" class="action" id="cardio-btn" aria-pressed="false"></button>
+        <button type="button" class="action" id="rest-btn" aria-pressed="false"></button>
+      </div>
+      <ol class="exercises" id="exercises"></ol>
+      <p class="status" id="lift-status" role="status"></p>
+      <button type="button" class="link" id="undo-lift" hidden>Remove today's lifting</button>
+    </section>
+    </div>
+    <div class="page" id="page-calendar" hidden>
+      <section class="card month" aria-labelledby="month-title">
+        <div class="month-head">
+          <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+          <h2 id="month-title" aria-live="polite"></h2>
+          <button type="button" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="legend">
+          <span><svg class="icon icon-lift" aria-hidden="true"><use href="#i-lift"/></svg> Lifting</span>
+          <span><svg class="icon icon-cardio" aria-hidden="true"><use href="#i-cardio"/></svg> Cardio</span>
+          <span><svg class="icon icon-rest" aria-hidden="true"><use href="#i-rest"/></svg> Full rest</span>
+        </p>
+        <button type="button" class="wide" id="go-today">Today</button>
+      </section>
+      <section id="detail"></section>
+    </div>
+    <div class="page" id="page-progress" hidden>
+      <section id="progress"></section>
+      <section class="card" id="backup-card" aria-labelledby="backup-title">
+        <h2 id="backup-title">Backup</h2>
+        <p class="muted">Your history lives only on this phone. Make a backup now and then.</p>
+        <p class="muted" id="last-backup"></p>
+        <div class="pair">
+          <button type="button" id="backup-btn">Back up</button>
+          <button type="button" id="restore-btn">Restore</button>
+        </div>
+        <input type="file" id="restore-file" accept=".json,application/json" hidden>
+        <p class="status" id="backup-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <nav class="tabs" aria-label="Pages">
+    <button type="button" data-page="today">Today</button>
+    <button type="button" data-page="calendar">Calendar</button>
+    <button type="button" data-page="progress">Progress</button>
+  </nav>
+
+  <dialog id="confirm">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <button type="button" class="primary" id="confirm-yes"></button>
+    <button type="button" class="secondary" id="confirm-no">Keep what I have</button>
+  </dialog>
+
+  <script src="plan.js"></script>
+  <script src="app.js"></script>
+  <script src="progress.js"></script>
+  <script src="calendar.js"></script>
+</body>
+</html>
